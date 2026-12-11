@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Things Words Can’t Quite Say</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#04060f}
+body{margin:0;min-height:100vh;color:#f6e6bc;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+
+/* ---------- Starry night ---------- */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(60% 45% at 50% 22%,rgba(60,80,150,.28),transparent 70%),
+    radial-gradient(90% 70% at 15% 100%,rgba(40,30,90,.35),transparent 65%),
+    linear-gradient(180deg,#050a1f 0%,#070d28 45%,#03050d 100%)}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 40%,transparent 52%,rgba(0,0,0,.6))}
+.sky i{position:absolute;border-radius:50%;background:#fff;opacity:var(--o);animation:tw var(--d) ease-in-out infinite}
+@keyframes tw{50%{opacity:calc(var(--o)*.2)}}
+
+/* ---------- Layout ---------- */
+.stage{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));overflow:hidden}
+
+/* ---------- The orb ---------- */
+.orb{--s:clamp(72px,15vh,112px);position:relative;z-index:0;width:var(--s);height:var(--s);margin-bottom:clamp(30px,7vh,64px);animation:breathe 6s ease-in-out infinite}
+.orb i{position:absolute;border-radius:50%;will-change:opacity,transform}
+.halo{inset:-240%;background:radial-gradient(circle closest-side,rgba(255,214,130,.5),rgba(255,198,110,.2) 26%,rgba(255,190,100,.06) 58%,transparent)}
+.bloom{inset:-60%;background:radial-gradient(circle closest-side,rgba(255,244,210,.95),rgba(255,222,150,.5) 45%,transparent)}
+.core{inset:0;background:radial-gradient(circle at 36% 32%,#fff,#fffbe8 28%,#ffe6a6 62%,#f0b955);
+  box-shadow:0 0 22px 6px rgba(255,226,160,.7),inset -6px -8px 16px rgba(214,140,36,.35)}
+@keyframes breathe{50%{transform:scale(1.05)}}
+
+/* ---------- The parchment ---------- */
+.paper{position:relative;z-index:1;width:min(92vw,470px);
+  --fs:clamp(14px,4vw,19px);--lh:calc(var(--fs)*1.9);--pt:calc(var(--lh)*.75);
+  padding:var(--pt) clamp(20px,6vw,34px) calc(var(--lh)*.9);
+  transform:rotate(-1.6deg);border-radius:3px 6px 4px 7px;user-select:none;-webkit-user-select:none;
+  background:
+    linear-gradient(transparent calc(var(--lh)*.78),rgba(122,90,42,.24) 0,rgba(122,90,42,.24) calc(var(--lh)*.78 + 1px),transparent 0) 0 var(--pt) / 100% var(--lh),
+    radial-gradient(110% 100% at 50% 45%,transparent 58%,rgba(170,126,56,.34)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .29 0 0 0 0 .1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(165deg,#f8ecbf,#f0dea2 55%,#e9d393);
+  box-shadow:0 1px 1px rgba(0,0,0,.35),0 16px 28px -10px rgba(0,0,0,.6),0 44px 80px -24px rgba(0,0,0,.7),inset 0 0 60px rgba(150,106,40,.2)}
+.glow{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;will-change:opacity;
+  background:radial-gradient(95% 65% at 50% 0%,rgba(255,234,165,.8),rgba(255,226,150,.28) 55%,transparent 82%)}
+
+/* ---------- Typed Morse ---------- */
+.morse{font:700 var(--fs)/var(--lh) 'Courier Prime','Courier New',monospace;letter-spacing:.1em;color:#3a2713;min-height:calc(var(--lh)*2)}
+.ltr{white-space:nowrap}
+.s,.sl{opacity:0}
+.sl{color:#8a6836;font-weight:400}
+.on{opacity:1;animation:ink .7s ease-out both}
+@keyframes ink{
+  0%{opacity:0;text-shadow:0 0 9px rgba(90,55,10,.9)}
+  35%{opacity:1;text-shadow:0 0 5px rgba(90,55,10,.5)}
+  100%{opacity:1;text-shadow:none}}
+.cur{display:inline-block;width:0;overflow:visible;white-space:nowrap;font-weight:400;color:#6b4519;animation:blink 1.05s steps(1) infinite}
+.cur.gone{animation:out .8s ease forwards}
+@keyframes blink{50%{opacity:0}}
+@keyframes out{to{opacity:0}}
+
+/* ---------- Button & finale ---------- */
+.foot{display:grid;place-items:center;width:min(92vw,520px);height:84px;margin-top:clamp(16px,4vh,36px)}
+.foot>*{grid-area:1/1}
+.btn{appearance:none;cursor:pointer;font:400 clamp(14px,3.6vw,16px) 'Playfair Display',Georgia,serif;letter-spacing:.2em;color:#f6e6bc;
+  padding:1.05em 2.5em;border-radius:999px;border:1px solid rgba(255,222,150,.45);
+  background:linear-gradient(180deg,rgba(255,226,150,.14),rgba(255,226,150,.04));
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  animation:ping 2.8s ease-out infinite;
+  transition:background .3s,border-color .3s,transform .3s,opacity .3s}
+.btn:hover{background:rgba(255,226,150,.2);border-color:rgba(255,226,150,.85);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:2px solid #ffe29a;outline-offset:4px}
+.btn.gone{opacity:0;transform:translateY(8px) scale(.97);visibility:hidden;pointer-events:none;
+  transition:opacity .8s ease,transform .8s ease,visibility 0s .8s}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(255,214,130,.35),0 6px 24px rgba(0,0,0,.4)}
+  100%{box-shadow:0 0 0 16px rgba(255,214,130,0),0 6px 24px rgba(0,0,0,.4)}}
+.hint{margin:0;text-align:center;font:italic 400 clamp(17px,4.6vw,24px)/1.5 'Playfair Display',Georgia,serif;letter-spacing:.02em;color:#f3e3b8;
+  text-shadow:0 0 24px rgba(255,214,130,.45);opacity:0;filter:blur(8px);transform:translateY(10px);
+  transition:opacity 2.6s ease,filter 2.6s ease,transform 2.6s ease}
+.hint.show{opacity:1;filter:none;transform:none}
+
+@media (prefers-reduced-motion:reduce){.sky i,.orb,.btn{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="orb" aria-hidden="true"><i class="halo"></i><i class="bloom"></i><i class="core"></i></div>
+
+  <section class="paper" aria-label="A message in Morse code">
+    <div class="glow"></div>
+    <div class="morse" id="morse"></div>
+  </section>
+
+  <div class="foot">
+    <button class="btn" id="go" type="button">Tap to Decode</button>
+    <p class="hint" id="hint">Some things don’t need words to be understood.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const MORSE = {A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',
+    N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',',':'--..--','.':'.-.-.-'};
+  const MESSAGE = 'For since laying mine eyes upon thee, no other woman doth exist to me.';
+  const DOT = 200, DASH = 600, GAP = 150, LETTER = 300, WORD = 600; // ms
+  const LEAD = 1100;            // breathing room after the button fades
+  const REST = .12, GLOW = .55; // orb brightness: idle / after the finale
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); n.className = cls; if (txt) n.textContent = txt; return n; };
+  const morse = $('morse'), hint = $('hint'), btn = $('go');
+  const halo = document.querySelector('.halo'), bloom = document.querySelector('.bloom'),
+        core = document.querySelector('.core'), glow = document.querySelector('.glow');
+
+  /* ---- stars ---- */
+  const sky = $('sky');
+  for (let i = 0; i < 90; i++) {
+    const z = Math.random(), s = el('i', ''), sz = (1 + z * 1.7).toFixed(1);
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;` +
+      `--o:${(.35 + z*.6).toFixed(2)};--d:${(3 + Math.random()*5).toFixed(1)}s;animation-delay:-${(Math.random()*8).toFixed(1)}s`;
+    sky.appendChild(s);
+  }
+
+  /* ---- build the paper + the timestamp queue ---- */
+  // Every symbol is pre-rendered (invisible) so the layout never jumps while "typing".
+  const cursor = el('span', 'cur', '▋');
+  const nodes = [], queue = [];
+  let t = LEAD, lastOff = 0;
+  const words = MESSAGE.split(' ');
+
+  words.forEach((w, wi) => {
+    const chars = [...w.toUpperCase()];
+    chars.forEach((ch, ci) => {
+      const code = MORSE[ch], letter = el('span', 'ltr');
+      [...code].forEach((sym, si) => {
+        const n = el('span', 's', sym), i = nodes.push(n) - 1, dur = sym === '.' ? DOT : DASH;
+        letter.append(n);
+        queue.push({ t, k: 'on', n, i }, { t: t + dur, k: 'off' });
+        lastOff = t + dur;
+        t += dur + (si < code.length - 1 ? GAP : ci < chars.length - 1 ? LETTER : WORD);
+      });
+      morse.append(letter);
+      if (ci < chars.length - 1) morse.append(' ');
+    });
+    if (wi < words.length - 1) {
+      const n = el('span', 'sl', '/'), i = nodes.push(n) - 1;
+      morse.append(' ', n, ' ');
+      queue.push({ t: t - WORD / 2, k: 'mark', n, i }); // slash lands mid word-gap
+    }
+  });
+  queue.push({ t: lastOff + 700, k: 'cursor' }, { t: lastOff + 1700, k: 'hint' });
+
+  const place = i => (i < nodes.length ? nodes[i].before(cursor) : morse.append(cursor));
+
+  /* ---- orb rendering (inline styles, compositor-friendly) ---- */
+  const paint = v => {
+    halo.style.opacity = v * .9;
+    halo.style.transform = `scale(${.72 + v * .28})`;
+    bloom.style.opacity = v;
+    core.style.opacity = .3 + v * .7;
+    glow.style.opacity = v * .85;
+  };
+
+  /* ---- audio: one sine oscillator, enveloped by a gain node ---- */
+  let ctx, gain;
+  const initAudio = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    const osc = ctx.createOscillator();
+    gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 400;
+    gain.gain.value = 0;
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    if (ctx.state === 'suspended') ctx.resume();
+  };
+  const beep = on => {
+    if (!ctx) return;
+    gain.gain.setTargetAtTime(on ? .16 : 0, ctx.currentTime, on ? .006 : .02);
+  };
+
+  /* ---- the requestAnimationFrame loop ---- */
+  let t0 = null, prev = 0, p = 0, lit = REST, target = REST, done = false;
+
+  const fire = e => {
+    switch (e.k) {
+      case 'on':     e.n.classList.add('on'); place(e.i + 1); beep(true); target = 1; break;
+      case 'off':    beep(false); target = REST; break;
+      case 'mark':   e.n.classList.add('on'); place(e.i + 1); break;
+      case 'cursor': cursor.classList.add('gone'); break;
+      case 'hint':   hint.classList.add('show'); target = GLOW; done = true; break;
+    }
+  };
+
+  const frame = ts => {
+    if (t0 === null) t0 = prev = ts;
+    let dt = ts - prev; prev = ts;
+    if (dt > 250) { t0 += dt; dt = 16; if (target === 1) beep(true); } // tab was hidden: hold the clock
+    const now = ts - t0;
+
+    while (p < queue.length && queue[p].t <= now) fire(queue[p++]);
+
+    // ease the orb: fast attack, soft release, slow swell for the finale
+    lit += (target - lit) * (1 - Math.exp(-dt / (done ? 900 : target > lit ? 18 : 55)));
+    paint(lit);
+
+    if (done && Math.abs(target - lit) < .002) { paint(lit = target); return; }
+    requestAnimationFrame(frame);
+  };
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) beep(false); });
+
+  /* ---- go ---- */
+  place(0);
+  paint(REST);
+  btn.addEventListener('click', () => {
+    initAudio();
+    btn.classList.add('gone');
+    btn.disabled = true;
+    requestAnimationFrame(frame);
+  }, { once: true });
+})();
+</script>
+</body>
+</html>
